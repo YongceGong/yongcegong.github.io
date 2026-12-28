@@ -1,429 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yongce Gong | Personal Website</title>
-  <meta name="description" content="Personal academic website of Yongce Gong." />
-  <style>
-    :root {
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --accent: #1d4ed8;
-      --accent-soft: #dbeafe;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --radius: 18px;
-      --maxw: 980px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 220px);
-      line-height: 1.65;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { width: min(var(--maxw), calc(100% - 32px)); margin: 0 auto; }
-    .nav-wrap {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
-      background: rgba(247, 249, 252, 0.8); border-bottom: 1px solid rgba(229, 231, 235, 0.8);
-    }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
-    .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--text); }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
-    .hero { padding: 56px 0 28px; }
-    .hero-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
-      padding: 34px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: center;
-    }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 12px; }
-    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; max-width: 60ch; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
-    .pill {
-      padding: 8px 12px; background: var(--accent-soft); color: #1e3a8a; border-radius: 999px;
-      font-size: 0.92rem; font-weight: 600;
-    }
-    .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
-    .btn {
-      display: inline-block; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line);
-      background: #fff; color: var(--text); font-weight: 600; transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(29, 78, 216, 0.12); text-decoration: none; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
-    .profile-box {
-      background: linear-gradient(145deg, #f8fbff, #eef5ff); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
-    }
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 2px solid white;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      background: #eaf2ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar img {
-      width: 139%;
-      height: 139%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .sagan-quote {
-      font-weight: bold;
-      font-style: italic;
-      color: #7c3aed;
-    }
-    .mini-list { display: grid; gap: 10px; color: var(--muted); font-size: 0.96rem; }
-    section { padding: 18px 0; }
-    .section-title { font-size: 1.5rem; margin: 0 0 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    ul.clean { margin: 0; padding-left: 20px; }
-    .project-list { display: grid; gap: 16px; }
-    .project-item { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fcfdff; }
-    .project-item h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .project-item p { margin: 0; color: var(--muted); }
-    .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .link-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fcfdff; }
-    footer { padding: 28px 0 44px; color: var(--muted); text-align: center; font-size: 0.94rem; }
-    @media (max-width: 820px) {
-      .hero-card, .grid-2, .links-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 28px; }
-      .hero-card, .card { padding: 22px; }
-      nav { align-items: flex-start; gap: 10px; flex-direction: column; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yongce Gong | Physics &amp; Astronomy</title>
+  <meta name="description" content="Yongce Gong’s research in physics and astronomy, including neutron detector modeling and optimization, cosmic-ray measurements and near-infrared studies of interstellar dust.">
+  <meta name="theme-color" content="#fbfcfe">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body> 
-  <div class="nav-wrap">
-    <div class="container">
-      <nav>
-        <a class="brand" href="#home">Yongce Gong</a>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#projects">Projects</a>
-          <a href="#talks">Talks &amp; Posters</a>
-          <a href="#publications">Publications</a>
-          <a href="#links">Links</a>
-          <a href="#contact">Contact</a>
-        </div>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 1 12 9-4.5 3.4a8 8 0 0 0-15 0L0 10Zm0 8.8a6.6 6.6 0 1 1 0 13.2 6.6 6.6 0 1 1 0-13.2"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24">
+      <circle fill="currentColor" stroke="none" cx="12" cy="12" r="11.5"/>
+      <path stroke="white" stroke-width="1.7" stroke-linecap="butt" d="M7.2 9v8.5M10.7 7.4v9.4h3a4.7 4.7 0 1 0 0-9.4Z"/>
+      <circle fill="white" stroke="none" cx="7.2" cy="6.6" r="1.1"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2a11.3 11.3 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="mark.svg" width="36" height="36" alt="">Yongce Gong</a>
+      <nav aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
     </div>
-  </div>
+  </header>
 
-  <main id="home" class="container">
-    <section class="hero">
-      <div class="hero-card">
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">Physics &amp; Astronomy</p>
+        <h1 id="name">Yongce Gong</h1>
+        <p class="lead">I’ve modeled and optimized neutron detectors with Monte Carlo simulations, measured cosmic-ray muons with scintillators, and studied interstellar dust using infrared survey data.</p>
+        <div class="actions">
+          <a href="#publications" class="primary">View publications <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="mailto:yongcegong@outlook.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
+        </div>
+        <div class="profiles" id="links">
+          <a href="https://scholar.google.com/citations?user=669Whf4AAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+          <a href="https://orcid.org/0009-0002-2894-9536" rel="me"><svg aria-hidden="true"><use href="#orcid"/></svg>ORCID</a>
+          <a href="https://github.com/YongceGong" rel="me"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        </div>
+      </div>
+      <figure>
+        <img src="air-shower.svg" fetchpriority="high" width="620" height="620" alt="Illustration of a cosmic ray producing a shower of secondary particles above a mountain observatory.">
+        <img class="kite" src="images.png" width="238" height="162" alt="Charlie Brown running with a red kite.">
+      </figure>
+    </section>
+
+    <section id="research" class="band" aria-labelledby="research-title">
+      <div class="wrap section">
+        <h2 id="research-title">Selected research</h2>
+        <div class="topics" id="projects">
+          <article id="neutron-detectors">
+            <svg class="diagram" viewBox="0 0 68 56" aria-hidden="true">
+              <circle cx="36" cy="28" r="23"/><circle cx="36" cy="28" r="17" class="soft"/>
+              <path d="M2 28h21l8-8 7 12 9-5M33 3v7m0 36v7M11 24h6m37 0h7"/>
+              <path class="soft" stroke-dasharray="2 4" d="M36 15v26M23 28h26"/>
+              <circle cx="23" cy="28" r="2.4"/><circle cx="31" cy="20" r="2.4"/><circle cx="38" cy="32" r="2.4"/><circle cx="47" cy="27" r="2.4"/>
+            </svg>
+            <h3>Neutron detector design</h3>
+            <p>I built a FLUKA model of a polyethylene-moderated ³He detector. To optimize its neutron detection efficiency, I varied the tube positions and materials and compared the simulated responses.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>For a separate nuclear astrophysics project, I contributed to the conceptual design and simulation of a neutron detector that uses heavy water to slow neutrons and a ³He–CF₄ gas mixture to produce scintillation light. I co-authored the resulting paper in <em>The European Physical Journal A</em>.</p>
+              <p>At the China Spallation Neutron Source (CSNS), I used FLUKA to study how collimators affect the neutron beam size for NOPTREX. I also helped install the GTAF detector.</p>
+              <a class="text-link" href="#neutron-paper">Detector design paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </details>
+          </article>
+          <article id="cosmic-rays">
+            <svg class="diagram" viewBox="0 0 68 56" aria-hidden="true">
+              <path d="M5 49H63M19 4l12 17-9 9-12 12m21-21 5 10 4 11M31 21l14 7 14 12M22 30l3 13M45 28l3 15"/>
+              <path class="soft" d="M5 17h9m-3-5h12m21 5h15m-8-5h11M8 53h52"/>
+              <circle cx="31" cy="21" r="3"/><circle cx="22" cy="30" r="2"/><circle cx="45" cy="28" r="2"/>
+            </svg>
+            <h3>Cosmic-ray physics</h3>
+            <p>I measured muon lifetimes with plastic scintillators and simulated cosmic-ray showers in the atmosphere. My FLUKA simulations reproduced the observed variation in muon flux with arrival angle.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>At the China Spallation Neutron Source (CSNS), I measured cosmic-ray muons with EJ-200 plastic scintillators, photomultiplier tubes and a CAEN DT5751 digitizer. I used Python to analyze pulse areas, coincidences and the time between a stopped muon and its decay signal.</p>
+              <p>For my master’s thesis, I simulated particle spectra and the east–west effect. I used FLUKA’s <code>mgdraw.f</code> routine to record muon decays and reconstruct their lifetime distribution.</p>
+              <a class="text-link" href="#cosmic-paper">Related publication <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </details>
+          </article>
+          <article id="astronomy">
+            <svg class="diagram" viewBox="0 0 68 56" aria-hidden="true">
+              <path class="soft" d="M7 43C-9 25 49 1 62 14S19 61 7 43Z"/>
+              <path d="M33 5c2 15 4 19 17 21-13 2-15 5-17 22-2-17-4-20-17-22C29 24 31 20 33 5ZM54 31c1 8 2 10 9 11-7 1-8 2-9 10-1-8-2-9-9-10 7-1 8-3 9-11Z"/>
+              <circle cx="13" cy="12" r="2.1"/><circle cx="47" cy="8" r="1"/><circle cx="16" cy="39" r="1.5"/>
+            </svg>
+            <h3>Observational astronomy</h3>
+            <p>I analyzed near-infrared measurements of stars behind dense molecular cloud cores to see how interstellar dust changes their apparent colors.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>I built color–color diagrams from the UKIRT Infrared Deep Sky Survey (UKIDSS) and compared the reddening of stars behind cloud cores with the standard Galactic extinction law. Differences can point to changes in the size or composition of dust grains.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" class="wrap section" aria-labelledby="pub-title">
+      <div class="section-head">
+        <h2 id="pub-title">Publications</h2>
+        <a class="text-link" href="https://scholar.google.com/citations?user=669Whf4AAAAJ&amp;hl=en">Google Scholar<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <ol class="papers">
+        <li id="cosmic-paper">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://doi.org/10.1088/1361-6404/ae7bd2">Empowering classical cosmic ray outreach programs with FLUKA simulations</a></h3>
+            <p><strong>Yongce Gong</strong>, Jiefeng Zhong and Jianqi Chen</p>
+            <p><em>European Journal of Physics</em> <b>47</b>, 035711</p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1088/1361-6404/ae7bd2" aria-label="DOI 10.1088/1361-6404/ae7bd2">DOI<svg aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+        <li id="neutron-paper">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://doi.org/10.1140/epja/s10050-026-01960-y">Conceptual design of a heavy-water-moderated “³He+CF₄” scintillation neutron detector for nuclear astrophysics measurement</a></h3>
+            <p>Jianqi Chen, Junsheng Jing and <strong>Yongce Gong</strong></p>
+            <p><em>The European Physical Journal A</em> <b>62</b>, 196</p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1140/epja/s10050-026-01960-y" aria-label="DOI 10.1140/epja/s10050-026-01960-y">DOI<svg aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://doi.org/10.1007/s11433-026-2979-6">Development and application of an eV neutron polarization for parity violation studies at CSNS Back-n beamline</a></h3>
+            <p>Xu Qin, Tianhao Wang, Xuanbo Chen, Changdong Deng, <strong>Yongce Gong</strong> et al.</p>
+            <p><em>Science China Physics, Mechanics &amp; Astronomy</em> <b>69</b>, 282011</p>
+          </div>
+          <a class="doi" href="https://doi.org/10.1007/s11433-026-2979-6" aria-label="DOI 10.1007/s11433-026-2979-6">DOI<svg aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="talks" class="band" aria-labelledby="talk-title">
+      <div class="wrap section split">
+        <h2 id="talk-title">Talks &amp; posters</h2>
         <div>
-          <h1>Yongce Gong</h1>
-          <p class="subtitle">
-            Master’s student in astrophysics with research experience in cosmic-ray simulations,
-            detector design, FLUKA Monte Carlo simulation, neutron and muon studies, scientific data analysis, 
-            and near infrared color-color analysis of dense molecular cloud.
-          </p>
-
-          <div class="pill-row">
-            <span class="pill">Particle Physics</span>
-            <span class="pill">Astroparticle Physics</span>
-            <span class="pill">Cosmic Rays</span>
-            <span class="pill">FLUKA</span>
-            <span class="pill">Detector Design</span>
-            <span class="pill">Particle Data Analysis</span>
-            <span class="pill">Monte Carlo Data Analysis</span>
-            <span class="pill">Astronomical FITS Data Analysis</span>
-            <span class="pill">Python / ROOT / LaTeX</span>
-          </div>
-
-          <div class="buttons">
-            <a class="btn primary" href="#contact">Contact Me</a>
-            <a class="btn" href="https://github.com/YongceGong" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn" href="cv.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-          </div>
-        </div>
-
-        <aside class="profile-box">
-          <div class="avatar">
-            <img src="images.png" alt="Yongce Gong avatar" />
-          </div>
-          <div class="mini-list">
-            <div><strong>Affiliation:</strong> Guangzhou University &amp; Great Bay University</div>
-            <div><strong>Email:</strong> yongcegong@outlook.com</div>
-            <div><strong>Location:</strong> Guangzhou &amp; Dongguan, China</div>
-            <div><strong>Seeking:</strong> PhD opportunities starting in Fall 2026 or Spring 2027 or future</div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="card">
-        <h2 class="section-title">About Me</h2>
-        <p>
-          I am a master’s student in astrophysics in a joint program between Guangzhou University and
-          Great Bay University. My research focuses on cosmic-ray simulations, FLUKA Monte Carlo simulation, detector-related studies,
-          neutron and muon measurements, scientific data analysis, and near infrared color-color analysis of dense molecular cloud cores.
-        </p>
-        <p>
-          My research interests broadly span particle physics, astrophysics, and astroparticle physics. 
-          I am interested in cosmic messengers, radiation and particle 
-          detection, detector-related studies, data analysis, and Monte Carlo simulations. 
-          I am deeply motivated by the opportunity to explore the fundamental laws 
-          of nature and to contribute to our understanding of the universe through experimental research.
-          <span class="sagan-quote">
-            As Sharon Begley's biographical note on Carl Sagan puts it: "Somewhere, something incredible is waiting to be known."
-          </span>
-        </p>
-      </div>
-    </section>
-
-    <section id="research">
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="section-title">Research Interests</h2>
-          <ul class="clean">
-            <li>Astrophysics</li>
-            <li>Particle and radiation detection</li>
-            <li>Experimental and computational studies of particles</li>
-            <li>Astroparticle physics and cosmic-ray studies</li>
-            <li>Detection and analysis of cosmic messengers</li>
-            <li>Monte Carlo simulations for particle transport and detector response</li>
-            <li>Detector design and construction</li>
-            <li>Astronomical data analysis</li>
-            <li>Beam-related detector adjustment and support</li>
-            <li>Artificial Intelligence and Machine Learning for scientific data analysis</li>
-            <li>Data-driven methods, simulation, and AI applications in physics research</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title">Skills</h2>
-          <ul class="clean">
-            <li>Python; basic Fortran for FLUKA user routines; ROOT (basic)</li>
-            <li>Monte Carlo simulation</li>
-            <li>FLUKA user routines: source.f, fluscw.f, mgdraw.f</li>
-            <li>LaTeX, Jupyter, and technical documentation</li>
-            <li>Data analysis and scientific visualization</li>
-            <li>FITS data analysis</li>
-            <li>Astronomical software: Aladin, TOPCAT, and SAOImage DS9</li>
-            <li>CAEN electronic instrumentation setup and debugging</li>
-            <li>macOS, Linux, Windows, and Anaconda environment</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    
-    
-    <section id="projects">
-  <div class="card">
-    <h2 class="section-title">Selected Projects</h2>
-    <div class="project-list">
-
-      <article class="project-item">
-        <h3>Localized Cosmic-Ray Simulation and Atmospheric Cascade Studies with FLUKA</h3>
-        <p>
-          Performed FLUKA simulations of localized cosmic rays to study the muon zenith-angle distribution,
-          neutron energy spectrum, muon energy spectrum, and the east-west effect. Built detector-oriented
-          Monte Carlo workflows and analyzed simulation outputs with Python for comparison with realistic
-          cosmic-ray measurement scenarios.
-        </p>
-      </article>
-
-      <article class="project-item">
-        <h3>Cosmic-Ray Detection with Scintillators, PMTs/SiPMs, and CAEN Electronics</h3>
-        <p>
-          Carried out cosmic-ray detection experiments using plastic scintillators coupled with photomultiplier
-          tubes (PMTs) and silicon photomultipliers (SiPMs), together with CAEN electronic instrumentation.
-          Worked on signal acquisition, detector setup, electronics debugging, and pulse-based analysis for
-          cosmic-ray muon studies, including uncalibrated energy-spectrum and timing-related measurements.
-        </p>
-      </article>
-
-      <article class="project-item">
-        <h3>Muon Lifetime Studies in EJ-200 Plastic Scintillators</h3>
-        <p>
-          Combined simulation and experiment to investigate cosmic-ray muon decay in EJ-200 plastic scintillators.
-          In simulation, used FLUKA user routines such as <code>mgdraw.f</code> to record muon decay information and
-          reconstruct lifetime distributions. In experiment, analyzed scintillator-based cosmic-ray data acquired
-          with CAEN systems to extract muon lifetime observables.
-        </p>
-      </article>
-
-      <article class="project-item">
-        <h3>Neutron Detector Design and Optimization for Nuclear Astrophysics Applications</h3>
-        <p>
-          Participated in the design of heavy-water-moderated <sup>3</sup>He+CF<sub>4</sub> scintillation neutron detectors
-          for (α,n) cross-section measurements related to ultra-heavy-element synthesis studies. Also optimized the
-          detection efficiency of a <sup>3</sup>He polyethylene-moderated neutron detector through FLUKA-based detector-response
-          simulations and performance studies.
-        </p>
-      </article>
-
-      <article class="project-item">
-        <h3>Beamline Simulation and Detector-Related Work for the CSNS NOPTREX Experiment</h3>
-        <p>
-          Used FLUKA to study the influence of collimators on neutron beam size for the CSNS Neutron Optics Parity
-          and Time Reversal Experiment (NOPTREX). Contributed to detector-related work at the beamline, including
-          participation in the installation of the GTAF detector, connecting simulation studies with practical
-          experimental operations.
-        </p>
-      </article>
-
-      <article class="project-item">
-        <h3>Near-Infrared Color-Color Analysis of Dense Molecular Cloud Cores</h3>
-        <p>
-          Conducted near-infrared color-color analysis of dense molecular cloud cores using UKIDSS data to examine
-          whether their extinction laws are consistent with the standard Galactic law, with the goal of inferring
-          possible differences in dust-grain size or composition from astronomical survey data.
-        </p>
-      </article>
-
-    </div>
-  </div>
-</section>
-    
-    
-    <!-- 
-    <section id="projects">
-      <div class="card">
-        <h2 class="section-title">Selected Projects</h2>
-        <div class="project-list">
-          <article class="project-item">
-            <h3>Localized Cosmic-Ray and Atmospheric Cascade Simulation with FLUKA</h3>
-            <p>
-              Performed FLUKA simulations of localized cosmic rays, obtaining the muon zenith-angle
-              distribution, neutron energy spectrum, muon energy spectrum, and east-west effect.
-            </p>
-          </article>
-
-          <article class="project-item">
-            <h3>Muon Lifetime Studies in EJ-200 Plastic Scintillators</h3>
-            <p>
-              Simulated the decay of cosmic-ray muons in EJ-200 plastic scintillators and analyzed
-              lifetime distributions, using FLUKA user routines to record decay information for study.
-            </p>
-          </article>
-
-          <article class="project-item">
-            <h3>Neutron Detector Design and Optimization</h3>
-            <p>
-              Participated in the design of heavy-water-moderated ³He+CF₄ scintillation neutron detectors,
-              optimized a ³He polyethylene-moderated neutron detector, and contributed to detector-related
-              work connected to CSNS experiments.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section> -->
-
-    <section id="talks">
-      <div class="card">
-        <h2 class="section-title">Selected Talks &amp; Posters</h2>
-        <ul class="clean">
-          <li>
-            <strong>INTERNATIONAL COSMIC DAY 2023: Cloud-chamber test</strong><br />
-            Oral presentation, English, 2023-11-21
-          </li>
-          <li>
-            <strong>INAC International School &amp; OMEG-2024 Pre-Symposium: Conceptual design of a 3He+CF4 gas scintillation detector for (a,n) cross-section measurement</strong><br />
-            Oral presentation, English, 2024-09-02
-          </li>
-          <li>
-            <strong>The 17th International Symposium on Origin of Matter and Evolution of Galaxies (OMEG-17): Conceptual design of a neutron detector for the (a,n) cross-section measurement</strong><br />
-            Poster &amp; Oral presentation, English, 2024-09-15
-          </li>
-          <li>
-            <strong>INTERNATIONAL COSMIC DAY 2024: Exploring the energy spectrum of cosmic rays with an EJ-200 scintillator</strong><br />
-            Oral presentation, English, 2024-11-26
-          </li>
-          <li>
-            <strong>CSNS NOPTREX Workshop: Neutron detector design at GBU (Great Bay University)</strong><br />
-            Oral presentation, English, 2025-01-04
-          </li>
-          <li>
-            <strong>5th FLUKA Advanced Course &amp; Workshop: Exploring the energy spectrum and zenith-angle distribution of cosmic rays with FLUKA</strong><br />
-            Oral presentation, English, 2025-05-20
-          </li>
-          <li>
-            <strong>The 4th Symposium on Nuclear Physics in Guangdong-Hong Kong-Macao Area: Optimization of spherical neutron detectors</strong><br />
-            Oral presentation, English, 2025-12-18
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="publications">
-      <div class="card">
-        <h2 class="section-title">Publications / Manuscripts</h2>
-        <ul class="clean">
-          <li>
-            <strong>Empowering classical cosmic ray outreach programs with FLUKA simulations</strong><br />
-            First author, under review at <em>European Journal of Physics</em>
-          </li>
-          <li>
-            <strong>Toward energy and angle insensitive fast neutron detection: conceptual design of a heavy-water-moderated 3He+CF4 scintillation neutron detector</strong><br />
-            Co-author, under review at <em>Nuclear Science and Techniques</em>
-          </li>
-          <li>
-            <strong>Development and Application of an eV Neutron Polarization for Parity Violation Studies at CSNS Back-n Beamline</strong><br />
-            Co-author, under review at <em>Science China Physics, Mechanics &amp; Astronomy</em>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="links">
-      <div class="card">
-        <h2 class="section-title">Links</h2>
-        <div class="links-grid">
-          <a class="link-card" href="https://github.com/YongceGong" target="_blank" rel="noopener noreferrer">
-            <strong>GitHub</strong><br />
-            View code, scripts, and research-related repositories.
-          </a>
-          <a class="link-card" href="https://orcid.org/0009-0002-2894-9536" target="_self">
-            <strong>ORCID</strong><br />
-            My ORCID link here.
-          </a>
-          <a class="link-card" href="https://scholar.google.com.hk/citations?hl=zh-CN&user=669Whf4AAAAJ" target="_self">
-            <strong>Google Scholar</strong><br />
-            My Google Scholar profile here.
-          </a>
-          <a class="link-card" href="cv.pdf" target="_blank" rel="noopener noreferrer">
-            <strong>Curriculum Vitae</strong><br />
-            Download a PDF version of my CV.
-          </a>
+          <ol class="talks">
+            <li><time datetime="2025-12-18">Dec 2025</time><div><h3>Optimization of spherical neutron detectors</h3><p>4th Symposium on Nuclear Physics in the Guangdong–Hong Kong–Macao Area</p></div></li>
+            <li><time datetime="2025-05-20">May 2025</time><div><h3>Exploring the energy spectrum and zenith-angle distribution of cosmic rays with FLUKA</h3><p>5th FLUKA Advanced Course &amp; Workshop</p></div></li>
+            <li><time datetime="2025-01-04">Jan 2025</time><div><h3>Neutron detector design at Great Bay University</h3><p>CSNS NOPTREX Workshop</p></div></li>
+          </ol>
+          <details class="older">
+            <summary>Earlier talks &amp; posters (2023–2024)</summary>
+            <ol class="talks">
+              <li><time datetime="2024-11-26">Nov 2024</time><div><h3>Exploring the energy spectrum of cosmic rays with an EJ-200 scintillator</h3><p>International Cosmic Day 2024</p></div></li>
+              <li><time datetime="2024-09-15">Sep 2024</time><div><h3>Conceptual design of a neutron detector for the (α,n) cross-section measurement</h3><p>17th International Symposium on Origin of Matter and Evolution of Galaxies (OMEG-17) · Poster and talk</p></div></li>
+              <li><time datetime="2024-09-02">Sep 2024</time><div><h3>Conceptual design of a ³He+CF₄ gas scintillation detector for (α,n) cross-section measurement</h3><p>INAC International School &amp; OMEG-2024 Pre-Symposium</p></div></li>
+              <li><time datetime="2023-11-21">Nov 2023</time><div><h3>Cloud chamber test</h3><p>International Cosmic Day 2023</p></div></li>
+            </ol>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="card">
-        <h2 class="section-title">Contact</h2>
-        <p>
-          Personal email: <a href="mailto:yongcegong@outlook.com">yongcegong@outlook.com</a><br />
-          Work email: <a href="mailto:yongcegong@e.gzhu.edu.cn">yongcegong@e.gzhu.edu.cn</a>
-        </p>
-        <p>
-          GitHub: <a href="https://github.com/YongceGong" target="_blank" rel="noopener noreferrer">github.com/YongceGong</a>
-        </p>
+    <section class="wrap section split" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Background</h2>
+      <div class="bio">
+        <p>I earned my M.Sc. in Astronomy from Guangzhou University in 2026, with joint research training at Great Bay University. For my thesis, I studied particle spectra at ground level, muon arrival directions and muon lifetimes.</p>
+        <p>My interests span experimental particle physics, nuclear astrophysics and observational astronomy. I use Fortran to record particle interactions in FLUKA and Python to compare simulations with detector data. For astronomical surveys, I work with FITS files and analyze stellar photometry.</p>
+        <p>I have given talks at International Cosmic Day, helped organize cosmic-ray outreach activities and served as a teaching assistant for courses in mechanics and critical thinking.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    © 2026 Yongce Gong. Built with a simple static HTML page for GitHub Pages.
+  <footer id="contact">
+    <div class="wrap foot">
+      <div>
+        <h2>Contact</h2>
+        <a class="email" href="mailto:yongcegong@outlook.com">yongcegong@outlook.com<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="foot-links">
+        <a href="https://scholar.google.com/citations?user=669Whf4AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://orcid.org/0009-0002-2894-9536">ORCID</a>
+        <a href="https://github.com/YongceGong">GitHub</a>
+      </div>
+    </div>
+    <div class="wrap fineprint">
+      <span>© 2026 Yongce Gong</span>
+      <a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
   </footer>
 </body>
 </html>
